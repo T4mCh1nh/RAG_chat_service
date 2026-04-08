@@ -1,0 +1,17 @@
+services:
+  chat-service:
+    image: basic_rag_service_test-chat-service:latest
+    build: .
+    container_name: rag_chat
+    ports:
+      - "8001:8000"
+    env_file:
+      - .env
+    networks:
+      - rag_network
+    restart: unless-stopped
+
+networks:
+  rag_network:
+    external: true
+    name: rag-infrastructure_rag_network
